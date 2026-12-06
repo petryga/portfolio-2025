@@ -1,0 +1,8 @@
+# Netlify response headers for every page and file.
+# HSTS is already sent by Netlify, so it is not repeated here.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
