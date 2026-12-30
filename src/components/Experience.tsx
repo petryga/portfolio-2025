@@ -17,12 +17,14 @@ const isBranch = (index: number) =>
 
 const Experience = () => {
   const listRef = useRef<HTMLOListElement>(null);
-  const [walked, setWalked] = useState(0);
+  const [trackLength, setTrackLength] = useState(0);
+  const [stepCount, setStepCount] = useState(0);
   const [reached, setReached] = useState(0);
   const [isCat, setIsCat] = useState(false);
   const Walker = isCat ? PixelCat : PixelRobot;
 
-  // The robot keeps pace with the middle of the screen, from the first dot to the last.
+  // CSS holds the robot mid-screen (position: sticky), so it never lags behind the
+  // scroll. This only measures the track, swaps the walk frames and fills the dots.
   useEffect(() => {
     let frame = 0;
     const update = () => {
@@ -33,9 +35,10 @@ const Experience = () => {
       const end = rows[rows.length - 1].offsetTop;
       const middle =
         window.innerHeight * 0.5 - list.getBoundingClientRect().top - NODE_Y;
-      const next = Math.round(Math.min(Math.max(middle, 0), end));
-      setWalked(next);
-      setReached(rows.filter((row) => row.offsetTop <= next).length);
+      const walked = Math.min(Math.max(middle, 0), end);
+      setTrackLength(end);
+      setStepCount(Math.ceil(walked / STEP_PX));
+      setReached(rows.filter((row) => row.offsetTop <= walked).length);
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -50,8 +53,8 @@ const Experience = () => {
     };
   }, []);
 
-  const step =
-    walked === 0 ? "both" : Math.floor(walked / STEP_PX) % 2 ? "left" : "right";
+  const step = stepCount === 0 ? "both" : stepCount % 2 ? "left" : "right";
+  const track = { top: NODE_Y, height: trackLength };
 
   return (
     <section id="experience" className="py-12 px-6 md:px-12">
@@ -200,21 +203,32 @@ const Experience = () => {
             })}
           </ol>
 
-          <span
+          {/* The walked part of the line hangs above the robot; the track clips its top. */}
+          <div
             aria-hidden="true"
-            className="absolute w-0.5 -translate-x-1/2 bg-accent"
-            style={{ left: MAIN_X, top: NODE_Y, height: walked }}
-          />
-          <button
-            type="button"
-            aria-label={isCat ? "Switch to the robot" : "Switch to the cat"}
-            data-umami-event="timeline-walker-click"
-            onClick={() => setIsCat((current) => !current)}
-            className="absolute left-0 top-0 z-20 cursor-pointer will-change-transform"
-            style={{ transform: `translateY(${walked + NODE_Y - 21}px)` }}
+            className="absolute left-0 w-9 [clip-path:inset(0)]"
+            style={track}
           >
-            <Walker step={step} />
-          </button>
+            <div className="sticky top-[50vh] h-0">
+              <span
+                className="absolute bottom-0 w-0.5 -translate-x-1/2 bg-accent"
+                style={{ left: MAIN_X, height: trackLength }}
+              />
+            </div>
+          </div>
+          <div className="absolute left-0 z-20" style={track}>
+            <div className="sticky top-[50vh] h-0">
+              <button
+                type="button"
+                aria-label={isCat ? "Switch to the robot" : "Switch to the cat"}
+                data-umami-event="timeline-walker-click"
+                onClick={() => setIsCat((current) => !current)}
+                className="block -translate-y-1/2 cursor-pointer"
+              >
+                <Walker step={step} />
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
