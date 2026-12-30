@@ -98,6 +98,15 @@ All colors MUST be HSL.
     font-feature-settings: "kern" 1, "liga" 1;
   }
 
+  /* Safari can render before this file arrives. Without this, every element with
+     a transition would then animate from the browser's default look (blue links,
+     boxes). enableTransitionsOnceStyled adds .styled when the styles are in. */
+  html:not(.styled) *,
+  html:not(.styled) *::before,
+  html:not(.styled) *::after {
+    transition: none !important;
+  }
+
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 2rem;
