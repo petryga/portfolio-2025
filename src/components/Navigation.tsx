@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -27,7 +28,7 @@ const Navigation = () => {
           Alexandra Petryga
         </a>
 
-        <div className="flex gap-8 font-mono text-sm">
+        <div className="flex items-center gap-4 sm:gap-8 font-mono text-sm">
           <a href="#about" className="hover:text-accent transition-smooth">
             About
           </a>
@@ -37,6 +38,7 @@ const Navigation = () => {
           <a href="#contact" className="hover:text-accent transition-smooth">
             Contact
           </a>
+          <ThemeToggle />
         </div>
       </div>
     </nav>

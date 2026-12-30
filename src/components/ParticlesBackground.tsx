@@ -65,13 +65,6 @@ const ParticlesBackground = () => {
             sync: false,
           },
         },
-        links: {
-          enable: true,
-          distance: 100,
-          color: "#ffffff",
-          opacity: 0,
-          width: 1,
-        },
         move: {
           enable: true,
           speed: 0.3,
@@ -98,10 +91,6 @@ const ParticlesBackground = () => {
         // never receives pointer events, so "canvas" would kill hover entirely.
         detectsOn: "window",
         events: {
-          onHover: {
-            enable: true,
-            mode: "grab",
-          },
           onClick: {
             enable: true,
             mode: "push",
@@ -111,12 +100,6 @@ const ParticlesBackground = () => {
           },
         },
         modes: {
-          grab: {
-            distance: 100,
-            links: {
-              opacity: 1,
-            },
-          },
           bubble: {
             distance: 200,
             size: 80,

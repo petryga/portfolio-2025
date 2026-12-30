@@ -8,6 +8,8 @@ All colors MUST be HSL.
  /* 150 25% 65%; - #967AA1 */
 @layer base {
   :root {
+    color-scheme: light only;
+
     --background: 0 0% 99%;
     --foreground: 0 0% 10%;
 
@@ -42,12 +44,14 @@ All colors MUST be HSL.
     /* Custom tokens */
     --text-subtle: 0 0% 50%;
     --surface-subtle: 0 0% 98%;
-    
+
     /* Animations */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .dark {
+    color-scheme: dark;
+
     --background: 0 0% 10%;
     --foreground: 0 0% 99%;
 
