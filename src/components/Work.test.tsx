@@ -17,6 +17,7 @@ const PROJECTS = [
 const SCRIPTS = [
   'GAIA Benchmark Agent',
   'Waste Sorting Classifier',
+  'AutoCapitalize',
   'Home Assistant Voice Pipeline',
   'Music Library Automation',
   'macOS Focus-Mode Script',
@@ -69,26 +70,24 @@ describe('Work', () => {
 
   it('renders exactly the expected number of scripts', () => {
     const { container } = render(<Work />);
-    // Each script is one terminal-styled card in the second grid.
-    const cards = container.querySelectorAll('.terminal-card');
+    // Each script is one row in the list below the projects.
+    const cards = container.querySelectorAll('.script');
     expect(cards.length).toBe(SCRIPTS.length);
   });
 
   it('renders the scripts in the intended order', () => {
     const { container } = render(<Work />);
-    const titles = Array.from(container.querySelectorAll('.terminal-card h3')).map(
+    const titles = Array.from(container.querySelectorAll('.script h3')).map(
       (h) => h.textContent?.trim(),
     );
     expect(titles).toEqual(SCRIPTS);
   });
 
-  it('gives each script a description and at least one tech tag', () => {
+  it('gives each script a description and its tech', () => {
     const { container } = render(<Work />);
-    container.querySelectorAll('.terminal-card').forEach((card) => {
+    container.querySelectorAll('.script').forEach((card) => {
       expect(card.querySelector('p')?.textContent?.trim().length ?? 0).toBeGreaterThan(20);
-      expect(
-        card.querySelectorAll('span.font-mono.rounded-full').length,
-      ).toBeGreaterThan(0);
+      expect(card.querySelector('p.font-mono')?.textContent?.trim()).toBeTruthy();
     });
   });
 
@@ -232,6 +231,7 @@ describe('Work', () => {
         'https://github.com/petryga/portfolio-2024',
         'https://github.com/petryga/portfolio-2021',
         'https://github.com/petryga/portfolio-2020',
+        'https://github.com/petryga/AutoCapitalize',
       ]);
     });
   });

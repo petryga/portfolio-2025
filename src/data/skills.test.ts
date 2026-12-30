@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { skillCategories } from './skills';
 
-// These expectations are written out longhand on purpose. About.test.tsx
+// These expectations are written out longhand on purpose. Skills.test.tsx
 // iterates over this module to prove the UI renders whatever the data holds,
 // which means it cannot notice the data itself shrinking — deleting a skill
 // would delete the expectation along with it. Pinning the contents here is what
@@ -17,8 +17,6 @@ describe('skillCategories contents', () => {
           'Serverless Framework',
           'REST APIs',
           'PostgreSQL',
-          'SQL',
-          'AWS Lambda',
           'Sequelize',
         ],
       },
@@ -27,24 +25,17 @@ describe('skillCategories contents', () => {
         skills: [
           'React',
           'TypeScript',
-          'JavaScript',
-          'HTML/CSS',
           'Redux Toolkit',
           'RTK Query',
-          'Vite',
         ],
       },
       {
-        category: 'Tools & DevOps',
+        category: 'Cloud & tools',
         skills: [
-          'AWS',
+          'AWS (Lambda, S3, Cognito)',
           'CI/CD',
-          'Git',
           'Jest',
-          'Vitest',
           'Cypress',
-          'JSON Schema',
-          'JMESPath',
           'Claude Code',
           'Codex',
         ],
@@ -54,12 +45,11 @@ describe('skillCategories contents', () => {
         skills: [
           'Python (FastAPI)',
           'Claude API',
-          'LLM evals',
           'RAG',
           'AI agents',
           'MCP',
+          'LLM evals',
           'pgvector',
-          'smolagents',
           'Docker',
           'MongoDB',
           'Tailwind CSS',
@@ -68,9 +58,9 @@ describe('skillCategories contents', () => {
     ]);
   });
 
-  it('lists 36 skills in total', () => {
+  it('lists 26 skills in total', () => {
     const total = skillCategories.reduce((n, c) => n + c.skills.length, 0);
-    expect(total).toBe(36);
+    expect(total).toBe(26);
   });
 });
 
@@ -79,7 +69,7 @@ describe('skillCategories shape', () => {
     expect(skillCategories.map((c) => c.category)).toEqual([
       'Backend',
       'Frontend',
-      'Tools & DevOps',
+      'Cloud & tools',
       'Familiar',
     ]);
   });
@@ -106,8 +96,6 @@ describe('skillCategories shape', () => {
     expect(new Set(names).size).toBe(names.length);
   });
 
-  // About.tsx keys each tag on the skill string, so a duplicate inside one
-  // category would produce a duplicate React key.
   it('has no duplicate skills within a category', () => {
     for (const { category, skills } of skillCategories) {
       expect(new Set(skills).size, `${category} repeats a skill`).toBe(

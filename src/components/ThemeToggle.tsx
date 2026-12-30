@@ -11,7 +11,7 @@ const ThemeToggle = () => {
       type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
-      className="hover:text-accent transition-smooth"
+      className="hover:text-accent-readable transition-smooth"
     >
       <Icon className="h-4 w-4" aria-hidden="true" />
     </button>

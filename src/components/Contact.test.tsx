@@ -35,6 +35,14 @@ describe('Contact', () => {
     );
   });
 
+  it('links to the resume PDF', () => {
+    render(<Contact />);
+    expect(screen.getByRole('link', { name: /Resume/ })).toHaveAttribute(
+      'href',
+      '/r/eb87tr/Alexandra_Petryga_Resume.pdf',
+    );
+  });
+
   it('opens external profiles in a new tab, safely', () => {
     render(<Contact />);
     for (const name of [/GitHub/, /LinkedIn/]) {
@@ -53,15 +61,15 @@ describe('Contact', () => {
     );
   });
 
-  it('renders all three contact links and nothing extra', () => {
+  it('renders all four contact links and nothing extra', () => {
     render(<Contact />);
-    expect(screen.getAllByRole('link')).toHaveLength(3);
+    expect(screen.getAllByRole('link')).toHaveLength(4);
   });
 
   it('renders an icon alongside each link', () => {
     const { container } = render(<Contact />);
     // lucide renders inline svg; one per link.
-    expect(container.querySelectorAll('a svg')).toHaveLength(3);
+    expect(container.querySelectorAll('a svg')).toHaveLength(4);
   });
 
   it('renders the availability statement', () => {

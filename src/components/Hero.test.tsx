@@ -28,4 +28,12 @@ describe('Hero', () => {
       '#work',
     );
   });
+
+  it('links to the resume PDF', () => {
+    render(<Hero />);
+    expect(screen.getByRole('link', { name: /Resume/ })).toHaveAttribute(
+      'href',
+      '/r/eb87tr/Alexandra_Petryga_Resume.pdf',
+    );
+  });
 });

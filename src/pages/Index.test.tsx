@@ -21,6 +21,8 @@ describe('Index page', () => {
 
     expect(container.querySelector('nav')).toBeInTheDocument();
     expect(container.querySelector('section#about')).toBeInTheDocument();
+    expect(container.querySelector('section#experience')).toBeInTheDocument();
+    expect(container.querySelector('section#skills')).toBeInTheDocument();
     expect(container.querySelector('section#work')).toBeInTheDocument();
     expect(container.querySelector('section#contact')).toBeInTheDocument();
     // Awaited: the particle layer renders null until the engine finishes
@@ -28,12 +30,12 @@ describe('Index page', () => {
     expect(await screen.findByTestId('particles')).toBeInTheDocument();
   });
 
-  it('orders the sections about → work → contact', () => {
+  it('orders the sections about → experience → skills → work → contact', () => {
     const { container } = render(<Index />);
     const ids = Array.from(container.querySelectorAll('section[id]')).map(
       (s) => s.id,
     );
-    expect(ids).toEqual(['about', 'work', 'contact']);
+    expect(ids).toEqual(['about', 'experience', 'skills', 'work', 'contact']);
   });
 
   // Every nav target must exist on the page, or the header scrolls nowhere.

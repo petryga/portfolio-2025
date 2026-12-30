@@ -5,12 +5,16 @@ import Navigation from './Navigation';
 const nav = () => screen.getByRole('navigation');
 
 describe('Navigation', () => {
-  it('renders the three section links pointing at the page anchors', () => {
+  it('renders the four section links pointing at the page anchors', () => {
     render(<Navigation />);
 
     expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute(
       'href',
       '#about',
+    );
+    expect(screen.getByRole('link', { name: 'Experience' })).toHaveAttribute(
+      'href',
+      '#experience',
     );
     expect(screen.getByRole('link', { name: 'Work' })).toHaveAttribute(
       'href',
@@ -30,7 +34,7 @@ describe('Navigation', () => {
       .map((a) => a.getAttribute('href'))
       .filter((href): href is string => Boolean(href?.startsWith('#')));
 
-    expect(anchors.sort()).toEqual(['#', '#about', '#contact', '#work']);
+    expect(anchors.sort()).toEqual(['#', '#about', '#contact', '#experience', '#work']);
   });
 
   it('renders the wordmark', () => {

@@ -31,6 +31,7 @@ All colors MUST be HSL.
     --accent: 150 25% 65%;
     --accent-foreground: 0 0% 10%;
     --accent-readable: 150 45% 30%;
+    --accent-secondary: 0 0% 57%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 99%;
@@ -42,7 +43,7 @@ All colors MUST be HSL.
     --radius: 0.5rem;
 
     /* Custom tokens */
-    --text-subtle: 0 0% 50%;
+    --text-subtle: 0 0% 43%;
     --surface-subtle: 0 0% 98%;
 
     /* Animations */
@@ -73,6 +74,7 @@ All colors MUST be HSL.
     --accent: 150 25% 50%;
     --accent-foreground: 0 0% 99%;
     --accent-readable: 150 25% 50%;
+    --accent-secondary: 0 0% 45%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 99%;
@@ -98,6 +100,7 @@ All colors MUST be HSL.
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 2rem;
   }
 }
 

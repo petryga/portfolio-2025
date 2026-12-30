@@ -33,7 +33,7 @@ const projects = [
   {
     title: "Expense Tracker",
     description:
-      "Built for myself after my budgeting app was discontinued, then turned into my AI project. A Python (FastAPI) service suggests a category for each imported card transaction with Claude and structured output: 76% accurate against a 60% rules baseline. For Amazon orders it retrieves my own similar past purchases (local embeddings, pgvector), which added about 12 points in a three-arm eval. An in-app assistant answers spending questions through tool calls to my MCP server, with read-only tools and step and time limits, and passes its 12-question eval every run. The public demo shows precomputed suggestions, and the assistant is live with a few questions a day. Also: auth, a demo account that resets on login, Sentry, and CI across four repos.",
+      "I built this for myself after my budgeting app was discontinued, then turned it into my AI project. A Python service uses Claude with structured output to categorize card transactions: 76% accurate, against 60% for rules alone. Retrieval over my own past purchases (RAG) added about 12 points on Amazon orders. An in-app agent answers spending questions through my MCP server, with read-only tools and step and time limits, and passes its 12-question eval every run.",
     tech: ["React", "TypeScript", "Node.js", "PostgreSQL", "Python", "FastAPI", "Claude API", "pgvector", "MCP"],
     image: expenseTrackerImg,
     link: "https://expense-tracker-fe-nu.vercel.app/",
@@ -83,44 +83,51 @@ const scripts = [
   {
     title: "GAIA Benchmark Agent",
     description:
-      "Final project for the Hugging Face Agents Course — a smolagents CodeAgent answering GAIA benchmark questions. Graded by exact string match, so formatting the answer mattered as much as finding it. Tavily search and page-reading tools, Gemini Flash behind LiteLLM.",
+      "Agent that answers GAIA benchmark questions using web search. Final project for the Hugging Face Agents Course.",
     tech: ["smolagents", "Python", "Gemini", "Tavily", "Gradio"],
   },
   {
     title: "Waste Sorting Classifier",
     description:
-      "fastai vision model that classifies a photo into material type, then maps it to the right disposal bin (recyclable / compost / landfill) with a confidence threshold for uncertain guesses. FastAPI backend serving predictions to a small web frontend.",
+      "Sorts a photo of waste into recycling, compost or landfill, with a confidence threshold for uncertain guesses.",
     tech: ["Python", "FastAPI", "fastai"],
+  },
+  {
+    title: "AutoCapitalize",
+    description:
+      "Capitalizes sentences as you type in Slack, Notion and other places where macOS doesn't.",
+    tech: ["Lua", "Hammerspoon", "macOS"],
+    code: "https://github.com/petryga/AutoCapitalize",
   },
   {
     title: "Home Assistant Voice Pipeline",
     description:
-      "Self-hosted voice home assistant — customized ESPHome firmware config for a ReSpeaker Lite satellite, Whisper STT (Wyoming), Piper TTS, Ollama (qwen3:4b) as the conversation agent. Voice automations for climate, lighting, navigation, and weather/AQI.",
+      "Self-hosted voice assistant for climate, lighting, navigation and weather, running on a local LLM.",
     tech: ["ESPHome", "Whisper", "Piper TTS", "Ollama", "YAML"],
   },
   {
     title: "Music Library Automation",
     description:
-      "Bash pipelines for batch downloading, file organization, dedup, and playlist matching across a multi-thousand-track library.",
+      "Batch downloading, sorting, deduping and playlist matching for a library of several thousand tracks.",
     tech: ["Bash", "yt-dlp", 'sldl'],
   },
   {
     title: "macOS Focus-Mode Script",
     description:
-      "Bash + AppleScript focus trigger — closes distracting apps, opens VS Code + Notion via deep link, enforces website & application allowlists.",
+      "One trigger closes distracting apps, opens VS Code and Notion, and enforces a website and app allowlist.",
     tech: ["Bash", "AppleScript", "macOS"],
   },
 ];
 
 const Work = () => {
   return (
-    <section id="work" className="py-24 px-6 md:px-12 surface-subtle">
-      <div className="max-w-6xl mx-auto backdrop-blur-sm bg-background/30 p-8 md:p-12 rounded-lg">
-        <h2 className="text-sm uppercase tracking-wide text-subtle mb-12 font-mono">
+    <section id="work" className="py-12 px-6 md:px-12">
+      <div className="max-w-[88rem] mx-auto bg-background p-8 md:p-12 rounded-lg">
+        <h2 className="text-sm uppercase tracking-wide text-subtle mb-8 font-mono">
           Selected Projects
         </h2>
 
-        <div className="grid md:grid-cols-2 gap-x-8 gap-y-16 ">
+        <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-x-8 gap-y-12">
           {projects.map((project, index) => {
             const inner = (
               <>
@@ -140,7 +147,7 @@ const Work = () => {
                 </div>
                 <Card className="border-accent/30 bg-card shadow-none flex-1 flex flex-col rounded-t-none rounded-b-lg">
                   <CardHeader>
-                    <CardTitle className="font-mono text-lg font-medium leading-normal tracking-normal group-hover:text-accent transition-smooth">
+                    <CardTitle className="font-mono text-lg font-medium leading-normal tracking-normal group-hover:text-accent-readable transition-smooth">
                       {project.title}
                     </CardTitle>
                   </CardHeader>
@@ -155,7 +162,7 @@ const Work = () => {
                         data-umami-event-project={project.title}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="relative z-10 mb-4 inline-flex w-fit items-center gap-1.5 font-mono text-xs text-subtle hover:text-accent transition-smooth"
+                        className="relative z-10 mb-4 inline-flex w-fit items-center gap-1.5 font-mono text-xs text-subtle hover:text-accent-readable transition-smooth"
                       >
                         <Github className="w-3.5 h-3.5" strokeWidth={1.5} />
                         Code on GitHub
@@ -218,31 +225,34 @@ const Work = () => {
           Scripts, Automation & Experiments
         </h2>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <ul className="grid gap-x-12 md:grid-cols-2">
           {scripts.map((script) => (
-            <div
-              key={script.title}
-              className="terminal-card rounded-lg p-6 h-full flex flex-col"
-            >
-              <h3 className="terminal-prompt font-mono text-lg font-medium mb-0">
+            <li key={script.title} className="script border-t border-border py-5">
+              <h3 className="terminal-prompt font-mono text-base font-medium">
                 {script.title}
               </h3>
-              <p className="text-base text-muted-foreground font-light mt-6 mb-8 leading-relaxed flex-1">
+              <p className="mt-2 text-base text-muted-foreground font-light leading-relaxed">
                 {script.description}
               </p>
-              <div className="flex flex-wrap gap-2">
-                {script.tech.map((tech) => (
-                  <span
-                    key={tech}
-                    className="font-mono text-xs px-3 py-1 surface-subtle rounded-full border border-accent/30 text-subtle"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
+              <p className="mt-2 font-mono text-xs text-subtle">
+                {script.tech.join(" · ")}
+              </p>
+              {script.code && (
+                <a
+                  href={script.code}
+                  data-umami-event="project-click"
+                  data-umami-event-project={script.title}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex items-center gap-1.5 font-mono text-xs text-subtle hover:text-accent-readable transition-smooth"
+                >
+                  <Github className="w-3.5 h-3.5" strokeWidth={1.5} />
+                  Code on GitHub
+                </a>
+              )}
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
