@@ -8,7 +8,7 @@ const Hero = () => {
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-light tracking-tight">
             I ship features
             <br />
-            <span className="font-medium text-accent-readable">that move money</span>
+            <span className="font-medium text-accent">that move money</span>
           </h1>
           <p className="text-lg md:text-xl text-subtle font-light animate-fade-in-delay">
             5+ years of full stack work where correctness actually matters —
