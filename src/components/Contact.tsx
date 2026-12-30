@@ -48,7 +48,7 @@ const Contact = () => {
 
       <footer className="mt-32 pt-12 border-t border-border">
         <div className="max-w-6xl mx-auto flex justify-between items-center text-sm text-subtle">
-          <p>2026  ·  Alexandra Petryga. With <span className="text-accent">♥</span> from the East Bay</p>
+          <p>{new Date().getFullYear()}  ·  Alexandra Petryga. With <span className="text-accent">♥</span> from the East Bay</p>
         </div>
       </footer>
     </section>
