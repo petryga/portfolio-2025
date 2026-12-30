@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import Experience from './Experience';
 import { timeline } from '@/data/experience';
@@ -23,6 +23,15 @@ describe('Experience', () => {
   it('starts and ends on main', () => {
     expect(timeline[0].branch).toBe('main');
     expect(timeline[timeline.length - 1].branch).toBe('main');
+  });
+
+  it('swaps the robot for the cat and back when clicked', () => {
+    render(<Experience />);
+    fireEvent.click(screen.getByRole('button', { name: 'Switch to the cat' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Switch to the robot' }));
+    expect(
+      screen.getByRole('button', { name: 'Switch to the cat' }),
+    ).toBeInTheDocument();
   });
 
   it('removes its scroll listener on unmount', () => {

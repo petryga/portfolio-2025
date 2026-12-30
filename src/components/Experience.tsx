@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import PixelCat from "@/components/PixelCat";
+import PixelRobot from "@/components/PixelRobot";
 import { timeline } from "@/data/experience";
 
-// Graph geometry in px, shared by the lines, the dots and the cat.
+// Graph geometry in px, shared by the lines, the dots and the robot.
 const MAIN_X = 18;
-const BRANCH_X = 42;
+const BRANCH_X = 56;
 const NODE_Y = 14;
 const CURVE = 32;
 const STEP_PX = 14;
@@ -18,8 +19,10 @@ const Experience = () => {
   const listRef = useRef<HTMLOListElement>(null);
   const [walked, setWalked] = useState(0);
   const [reached, setReached] = useState(0);
+  const [isCat, setIsCat] = useState(false);
+  const Walker = isCat ? PixelCat : PixelRobot;
 
-  // The cat keeps pace with the middle of the screen, from the first dot to the last.
+  // The robot keeps pace with the middle of the screen, from the first dot to the last.
   useEffect(() => {
     let frame = 0;
     const update = () => {
@@ -66,7 +69,7 @@ const Experience = () => {
               return (
                 <li
                   key={`${entry.dates}-${entry.title}`}
-                  className={`relative pl-16 sm:pl-20 ${isLast ? "" : "pb-10"}`}
+                  className={`relative pl-20 sm:pl-24 ${isLast ? "" : "pb-10"}`}
                 >
                   <div aria-hidden="true" className="absolute inset-y-0 left-0">
                     {!isLast && (
@@ -202,13 +205,16 @@ const Experience = () => {
             className="absolute w-0.5 -translate-x-1/2 bg-accent"
             style={{ left: MAIN_X, top: NODE_Y, height: walked }}
           />
-          <span
-            aria-hidden="true"
-            className="absolute left-0 top-0 z-20 will-change-transform"
+          <button
+            type="button"
+            aria-label={isCat ? "Switch to the robot" : "Switch to the cat"}
+            data-umami-event="timeline-walker-click"
+            onClick={() => setIsCat((current) => !current)}
+            className="absolute left-0 top-0 z-20 cursor-pointer will-change-transform"
             style={{ transform: `translateY(${walked + NODE_Y - 21}px)` }}
           >
-            <PixelCat step={step} />
-          </span>
+            <Walker step={step} />
+          </button>
         </div>
       </div>
     </section>
