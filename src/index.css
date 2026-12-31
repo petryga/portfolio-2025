@@ -151,17 +151,15 @@ All colors MUST be HSL.
     inset: -12px -4px;
   }
 
-  /* Pixel pictures: only the first frame shows until hover or focus (a tap on touch
-     screens), then the frames in the loop take turns. Timing is set in PixelArt. */
-  .pixel-frame:not(:first-child) {
-    opacity: 0;
+  /* Pixel pictures: --frame says which frame shows, and hover or focus (a tap on touch
+     screens) runs it through the loop. One counter for the whole picture, so there is
+     never a moment with two frames or none. PixelArt sets --frame and --turn. */
+  .pixel-frame {
+    /* 1 when the numbers match, 0 or less when they don't. */
+    opacity: calc(1 - max(var(--frame) - var(--turn), var(--turn) - var(--frame)));
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .pixel-picture:is(:hover, :focus) .pixel-frame {
-      opacity: 0;
-    }
-
     .pixel-picture:is(:hover, :focus) .pixel-loop-2 {
       animation: pixel-loop-2 0.8s step-end infinite;
     }
@@ -171,26 +169,29 @@ All colors MUST be HSL.
     }
   }
 
-  /* Each frame stays a moment past its turn, so there is never a blank one between. */
   @keyframes pixel-loop-2 {
     0% {
-      opacity: 1;
+      --frame: 0;
     }
 
-    52%,
+    50%,
     100% {
-      opacity: 0;
+      --frame: 1;
     }
   }
 
   @keyframes pixel-loop-3 {
     0% {
-      opacity: 1;
+      --frame: 0;
     }
 
-    35%,
+    33.333% {
+      --frame: 1;
+    }
+
+    66.667%,
     100% {
-      opacity: 0;
+      --frame: 2;
     }
   }
 }
