@@ -47,8 +47,9 @@ const ParticlesBackground = () => {
           type: "circle",
         },
         // v3 expresses per-particle variation as a value range, not a `random`
-        // flag, which it ignores. Kept as a flat 0.3 to preserve the current
-        // look; a { min, max } range here is what would vary it per particle.
+        // flag, which it ignores. A { min, max } range here is what would
+        // vary it per particle. This is the light theme's strength; the dark theme
+        // halves it in the className below, so switching never restarts the dots.
         opacity: {
           value: 0.3,
           animation: {
@@ -127,7 +128,7 @@ const ParticlesBackground = () => {
       <Particles
         id="tsparticles"
         options={options}
-        className="absolute inset-0 -z-10"
+        className="absolute inset-0 -z-10 dark:opacity-50"
       />
     );
   }

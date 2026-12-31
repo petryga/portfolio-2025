@@ -25,12 +25,12 @@ describe('Experience', () => {
     expect(timeline[timeline.length - 1].branch).toBe('main');
   });
 
-  it('swaps the robot for the cat and back when clicked', () => {
+  it('swaps the robot for Alexandra and back when clicked', () => {
     render(<Experience />);
-    fireEvent.click(screen.getByRole('button', { name: 'Switch to the cat' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Switch to Alexandra' }));
     fireEvent.click(screen.getByRole('button', { name: 'Switch to the robot' }));
     expect(
-      screen.getByRole('button', { name: 'Switch to the cat' }),
+      screen.getByRole('button', { name: 'Switch to Alexandra' }),
     ).toBeInTheDocument();
   });
 

@@ -4,7 +4,7 @@ const Hero = () => {
   return (
     <section className="min-h-screen flex items-center justify-center px-6 md:px-12">
       <div className="max-w-4xl w-full">
-        <div className="space-y-6 animate-fade-in bg-background p-8 md:p-12 rounded-lg">
+        <div className="space-y-6 animate-fade-in bg-background p-8 md:p-12 max-sm:-mx-3 max-sm:px-3 rounded-lg">
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-light tracking-tight">
             I ship features
             <br />

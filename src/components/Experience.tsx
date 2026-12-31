@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import PixelCat from "@/components/PixelCat";
+import PixelGirl from "@/components/PixelGirl";
 import PixelRobot from "@/components/PixelRobot";
 import { timeline } from "@/data/experience";
 
@@ -20,8 +20,8 @@ const Experience = () => {
   const [trackLength, setTrackLength] = useState(0);
   const [stepCount, setStepCount] = useState(0);
   const [reached, setReached] = useState(0);
-  const [isCat, setIsCat] = useState(false);
-  const Walker = isCat ? PixelCat : PixelRobot;
+  const [isGirl, setIsGirl] = useState(false);
+  const Walker = isGirl ? PixelGirl : PixelRobot;
 
   // CSS holds the robot mid-screen (position: sticky), so it never lags behind the
   // scroll. This only measures the track, swaps the walk frames and fills the dots.
@@ -57,9 +57,9 @@ const Experience = () => {
   const track = { top: NODE_Y, height: trackLength };
 
   return (
-    <section id="experience" className="py-12 px-6 md:px-12">
-      <div className="max-w-4xl mx-auto bg-background p-4 sm:p-8 md:p-12 rounded-lg">
-        <h2 className="text-sm uppercase tracking-wide text-subtle mb-8 font-mono">
+    <section id="experience" className="py-12 px-6 md:px-12 max-sm:py-4 max-sm:scroll-mt-10">
+      <div className="max-w-6xl mx-auto bg-background p-4 sm:p-8 md:p-12 max-sm:-mx-3 max-sm:px-3 max-sm:py-8 rounded-lg">
+        <h2 className="text-sm uppercase tracking-wide text-subtle mb-5 sm:mb-8 font-mono">
           Experience
         </h2>
 
@@ -158,11 +158,11 @@ const Experience = () => {
                     {entry.summary}
                   </p>
                   {entry.highlights && (
-                    <ul className="terminal-card mt-6 space-y-3 rounded-lg p-4 sm:p-6">
+                    <ul className="terminal-card mt-6 grid gap-x-10 gap-y-3 rounded-lg p-3 sm:p-6 lg:grid-cols-2 lg:gap-y-5">
                       {entry.highlights.map((highlight) => (
                         <li
                           key={highlight}
-                          className="flex gap-3 text-base font-light leading-relaxed"
+                          className="flex gap-2 sm:gap-3 text-base font-light leading-relaxed"
                         >
                           <span
                             aria-hidden="true"
@@ -182,7 +182,7 @@ const Experience = () => {
                         target: "_blank",
                         rel: "noopener noreferrer",
                       })}
-                      className="group mt-3 inline-flex items-center gap-2 font-mono text-sm font-medium hover:text-accent-readable transition-smooth"
+                      className="tap-area group mt-3 inline-flex items-center gap-2 font-mono text-sm font-medium hover:text-accent-readable transition-smooth"
                     >
                       {entry.link.label}
                       {entry.link.href.startsWith("http") ? (
@@ -220,9 +220,9 @@ const Experience = () => {
             <div className="sticky top-[50vh] h-0">
               <button
                 type="button"
-                aria-label={isCat ? "Switch to the robot" : "Switch to the cat"}
+                aria-label={isGirl ? "Switch to the robot" : "Switch to Alexandra"}
                 data-umami-event="timeline-walker-click"
-                onClick={() => setIsCat((current) => !current)}
+                onClick={() => setIsGirl((current) => !current)}
                 className="block -translate-y-1/2 cursor-pointer"
               >
                 <Walker step={step} />

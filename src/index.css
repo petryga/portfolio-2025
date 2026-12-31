@@ -139,4 +139,58 @@ All colors MUST be HSL.
     content: "$ ";
     color: hsl(var(--accent));
   }
+
+  /* Makes small links easier to tap without moving anything around them. */
+  .tap-area {
+    position: relative;
+  }
+
+  .tap-area::after {
+    content: "";
+    position: absolute;
+    inset: -12px -4px;
+  }
+
+  /* Pixel pictures: only the first frame shows until hover or focus (a tap on touch
+     screens), then the frames in the loop take turns. Timing is set in PixelArt. */
+  .pixel-frame:not(:first-child) {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pixel-picture:is(:hover, :focus) .pixel-frame {
+      opacity: 0;
+    }
+
+    .pixel-picture:is(:hover, :focus) .pixel-loop-2 {
+      animation: pixel-loop-2 0.8s step-end infinite;
+    }
+
+    .pixel-picture:is(:hover, :focus) .pixel-loop-3 {
+      animation: pixel-loop-3 1.2s step-end infinite;
+    }
+  }
+
+  /* Each frame stays a moment past its turn, so there is never a blank one between. */
+  @keyframes pixel-loop-2 {
+    0% {
+      opacity: 1;
+    }
+
+    52%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes pixel-loop-3 {
+    0% {
+      opacity: 1;
+    }
+
+    35%,
+    100% {
+      opacity: 0;
+    }
+  }
 }

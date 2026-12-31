@@ -24,23 +24,23 @@ const Navigation = () => {
         <a
           href="#"
           aria-label="Alexandra Petryga"
-          className="font-mono text-sm tracking-wide hover:text-accent-readable transition-smooth"
+          className="tap-area font-mono text-sm tracking-wide hover:text-accent-readable transition-smooth"
         >
           <span className="sm:hidden">AP</span>
           <span className="hidden sm:inline">Alexandra Petryga</span>
         </a>
 
-        <div className="flex items-center gap-3 sm:gap-8 font-mono text-xs sm:text-sm">
-          <a href="#about" className="hover:text-accent-readable transition-smooth">
+        <div className="flex items-center gap-2 min-[360px]:gap-3 sm:gap-8 font-mono text-xs sm:text-sm">
+          <a href="#about" className="tap-area hover:text-accent-readable transition-smooth">
             About
           </a>
-          <a href="#experience" className="hover:text-accent-readable transition-smooth">
+          <a href="#experience" className="tap-area hover:text-accent-readable transition-smooth">
             Experience
           </a>
-          <a href="#work" className="hover:text-accent-readable transition-smooth">
+          <a href="#work" className="tap-area hover:text-accent-readable transition-smooth">
             Work
           </a>
-          <a href="#contact" className="hover:text-accent-readable transition-smooth">
+          <a href="#contact" className="tap-area hover:text-accent-readable transition-smooth">
             Contact
           </a>
           <ThemeToggle />

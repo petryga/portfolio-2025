@@ -1,8 +1,8 @@
 const About = () => {
   return (
-    <section id="about" className="py-12 px-6 md:px-12">
-      <div className="max-w-4xl mx-auto bg-background p-8 md:p-12 rounded-lg">
-        <h2 className="text-sm uppercase tracking-wide text-subtle mb-8 font-mono">
+    <section id="about" className="py-12 px-6 md:px-12 max-sm:py-4 max-sm:scroll-mt-10">
+      <div className="max-w-4xl mx-auto bg-background p-8 md:p-12 max-sm:-mx-3 max-sm:px-3 rounded-lg">
+        <h2 className="text-sm uppercase tracking-wide text-subtle mb-5 sm:mb-8 font-mono">
           About
         </h2>
         <div className="space-y-6 text-lg md:text-xl font-light leading-relaxed">

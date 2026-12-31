@@ -4,7 +4,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Github, Lock } from "lucide-react";
+import ProjectDetails from "@/components/ProjectDetails";
+import { ArrowUpRight, Github, Lock } from "lucide-react";
 import goveyanceImg from "@/assets/9.webp";
 import jobTrackerImg from "@/assets/10.webp";
 import readyWhenImg from "@/assets/6.webp";
@@ -106,10 +107,10 @@ const scripts = [
     tech: ["ESPHome", "Whisper", "Piper TTS", "Ollama", "YAML"],
   },
   {
-    title: "Music Library Automation",
+    title: "Grocery List Bot",
     description:
-      "Batch downloading, sorting, deduping and playlist matching for a library of several thousand tracks.",
-    tech: ["Bash", "yt-dlp", 'sldl'],
+      "Shared Telegram grocery list that groups items by store and takes voice input through Siri. Runs as a service on a Linux VM I set up and maintain.",
+    tech: ["Node.js", "Telegram API", "Linux", "systemd", "Oracle Cloud"],
   },
   {
     title: "macOS Focus-Mode Script",
@@ -121,14 +122,18 @@ const scripts = [
 
 const Work = () => {
   return (
-    <section id="work" className="py-12 px-6 md:px-12">
-      <div className="max-w-[88rem] mx-auto bg-background p-8 md:p-12 rounded-lg">
-        <h2 className="text-sm uppercase tracking-wide text-subtle mb-8 font-mono">
+    <section id="work" className="py-12 px-6 md:px-12 max-sm:py-4 max-sm:scroll-mt-10">
+      <div className="max-w-[88rem] mx-auto bg-background p-8 md:p-12 max-sm:-mx-3 max-sm:px-3 rounded-lg">
+        <h2 className="text-sm uppercase tracking-wide text-subtle mb-5 sm:mb-8 font-mono">
           Selected Projects
         </h2>
 
-        <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-x-8 gap-y-12">
+        {/* Cards in a row share five lines (picture, title, text, links, tech), so each part
+            starts at the same height. A grid gap would also land between those lines, so the
+            space between rows is a margin on the cards. */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-8 gap-y-8 md:gap-y-0 md:-mb-12">
           {projects.map((project, index) => {
+            const linkLabel = `${project.title} ${project.code ? "live demo" : "website"}`;
             const inner = (
               <>
                 <div className="relative overflow-hidden rounded-t-lg aspect-video bg-muted border border-border border-b-0">
@@ -145,74 +150,73 @@ const Work = () => {
                     </div>
                   )}
                 </div>
-                <Card className="border-accent/30 bg-card shadow-none flex-1 flex flex-col rounded-t-none rounded-b-lg">
+                <Card className="border-accent/30 bg-card shadow-none flex-1 flex flex-col md:row-span-4 md:grid md:grid-rows-subgrid rounded-t-none rounded-b-lg">
                   <CardHeader>
                     <CardTitle className="font-mono text-lg font-medium leading-normal tracking-normal group-hover:text-accent-readable transition-smooth">
                       {project.title}
                     </CardTitle>
                   </CardHeader>
-                  <CardContent className="flex-1 flex flex-col">
-                    <p className="text-base text-muted-foreground mb-8 font-light leading-relaxed flex-1">
-                      {project.description}
-                    </p>
-                    {project.code && (
-                      <a
-                        href={project.code}
-                        data-umami-event="project-code-click"
-                        data-umami-event-project={project.title}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="relative z-10 mb-4 inline-flex w-fit items-center gap-1.5 font-mono text-xs text-subtle hover:text-accent-readable transition-smooth"
-                      >
-                        <Github className="w-3.5 h-3.5" strokeWidth={1.5} />
-                        Code on GitHub
-                      </a>
-                    )}
-                    <div className="flex flex-wrap gap-2">
-                      {project.tech.map((tech) => (
-                        <span
-                          key={tech}
-                          className="font-mono text-xs px-2 py-0.5 surface-subtle rounded-full border border-accent/30 text-subtle"
+                  <CardContent className="flex-1 flex flex-col md:row-span-3 md:grid md:grid-rows-subgrid">
+                    <ProjectDetails title={project.title} text={project.description} tech={project.tech}>
+                      {(project.link || project.code) && (
+                        <div
+                          className={`mb-4 flex-wrap items-start gap-x-6 gap-y-4 ${
+                            project.code
+                              ? "flex"
+                              : "hidden max-sm:flex [@media(pointer:coarse)]:flex"
+                          }`}
                         >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
+                          {project.link && (
+                            <a
+                              href={project.link}
+                              aria-label={linkLabel}
+                              data-umami-event="project-click"
+                              data-umami-event-project={project.title}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="tap-area hidden items-center gap-1.5 font-mono text-xs text-foreground max-sm:inline-flex [@media(pointer:coarse)]:inline-flex"
+                            >
+                              {project.code ? "Live demo" : "Website"}
+                              <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+                            </a>
+                          )}
+                          {project.code && (
+                            <a
+                              href={project.code}
+                              data-umami-event="project-code-click"
+                              data-umami-event-project={project.title}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="tap-area relative z-10 inline-flex w-fit items-center gap-1.5 font-mono text-xs text-subtle hover:text-accent-readable transition-smooth"
+                            >
+                              <Github className="w-3.5 h-3.5" strokeWidth={1.5} />
+                              Code on GitHub
+                            </a>
+                          )}
+                        </div>
+                      )}
+                    </ProjectDetails>
                   </CardContent>
                 </Card>
               </>
             );
-            const shared = "project group block h-full flex flex-col";
-            // A card with a code link can't be one big link (links can't nest):
-            // the demo link is stretched over the card, the code link sits above it.
-            if (project.link && project.code) {
-              return (
-                <div key={index} className={`${shared} relative cursor-pointer`}>
-                  {inner}
-                  <a
-                    href={project.link}
-                    aria-label={`${project.title} live demo`}
-                    data-umami-event="project-click"
-                    data-umami-event-project={project.title}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="absolute inset-0 z-0 rounded-lg"
-                  />
-                </div>
-              );
-            }
+            const shared = "project group flex flex-col md:row-span-5 md:mb-12 md:grid md:grid-rows-subgrid";
+            // The card can't be one big link, since buttons and links can't sit inside one.
+            // The project link is stretched over it, and those sit above. Touch screens use the
+            // small link instead, so a stray tap on the picture doesn't open a site.
             return project.link ? (
-              <a
-                key={index}
-                href={project.link}
-                data-umami-event="project-click"
-                data-umami-event-project={project.title}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${shared} cursor-pointer`}
-              >
+              <div key={index} className={`${shared} relative cursor-pointer`}>
                 {inner}
-              </a>
+                <a
+                  href={project.link}
+                  aria-label={linkLabel}
+                  data-umami-event="project-click"
+                  data-umami-event-project={project.title}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="absolute inset-0 z-0 rounded-lg max-sm:hidden [@media(pointer:coarse)]:hidden"
+                />
+              </div>
             ) : (
               <div key={index} className={`${shared} cursor-default`}>
                 {inner}
@@ -221,13 +225,13 @@ const Work = () => {
           })}
         </div>
 
-        <h2 className="text-sm uppercase tracking-wide text-subtle mb-8 mt-16 font-mono">
+        <h2 className="text-sm uppercase tracking-wide text-subtle mb-5 sm:mb-8 mt-16 font-mono">
           Scripts, Automation & Experiments
         </h2>
 
         <ul className="grid gap-x-12 md:grid-cols-2">
           {scripts.map((script) => (
-            <li key={script.title} className="script border-t border-border py-5">
+            <li key={script.title} className="script border-t border-border py-5 first:border-t-0 first:pt-0 md:[&:nth-child(2)]:border-t-0 md:[&:nth-child(2)]:pt-0">
               <h3 className="terminal-prompt font-mono text-base font-medium">
                 {script.title}
               </h3>
@@ -244,7 +248,7 @@ const Work = () => {
                   data-umami-event-project={script.title}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 inline-flex items-center gap-1.5 font-mono text-xs text-subtle hover:text-accent-readable transition-smooth"
+                  className="tap-area mt-3 inline-flex items-center gap-1.5 font-mono text-xs text-subtle hover:text-accent-readable transition-smooth"
                 >
                   <Github className="w-3.5 h-3.5" strokeWidth={1.5} />
                   Code on GitHub

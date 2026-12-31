@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import Work from './Work';
 
@@ -19,7 +19,7 @@ const SCRIPTS = [
   'Waste Sorting Classifier',
   'AutoCapitalize',
   'Home Assistant Voice Pipeline',
-  'Music Library Automation',
+  'Grocery List Bot',
   'macOS Focus-Mode Script',
 ];
 
@@ -100,11 +100,33 @@ describe('Work', () => {
     });
   });
 
-  it('gives each project at least one tech tag', () => {
+  it('lists the tech of each project', () => {
     const { container } = render(<Work />);
     container.querySelectorAll('.grid > .project').forEach((card) => {
-      const tags = card.querySelectorAll('span.font-mono.rounded-full');
-      expect(tags.length).toBeGreaterThan(0);
+      expect(card.querySelector('div.font-mono')?.textContent).toMatch(/\w · \w/);
+    });
+  });
+
+  it('opens and closes the long descriptions, and leaves short ones alone', () => {
+    render(<Work />);
+    fireEvent.click(screen.getByRole('button', { name: 'Read more about GoVeyance' }));
+    const button = screen.getByRole('button', { name: 'Show less about GoVeyance' });
+    expect(button).toHaveAttribute('aria-expanded', 'true');
+    expect(button.closest('a')).toBeNull();
+    fireEvent.click(button);
+    expect(
+      screen.getByRole('button', { name: 'Read more about GoVeyance' }),
+    ).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('button', { name: /Landing Page/ })).toBeNull();
+  });
+
+  it('gives touch screens a small link to the same site as the card', () => {
+    const { container } = render(<Work />);
+    container.querySelectorAll('.grid > .project').forEach((card) => {
+      const cover = card.querySelector('a.absolute');
+      const links = card.querySelectorAll('a.hidden');
+      expect(links.length).toBe(cover ? 1 : 0);
+      if (cover) expect(links[0]).toHaveAttribute('href', cover.getAttribute('href'));
     });
   });
 
@@ -139,10 +161,8 @@ describe('Work', () => {
       const hrefByTitle = new Map<string, string | null>();
       container.querySelectorAll('.grid > .project').forEach((card) => {
         const title = card.querySelector('[class*="text-lg"]')?.textContent;
-        // The card itself, or (with a code link) the demo link stretched over it.
-        const demo = card.getAttribute('href')
-          ? card
-          : card.querySelector('a[aria-label$="live demo"]');
+        // The project link is stretched over the card.
+        const demo = card.querySelector('a.absolute');
         if (title) hrefByTitle.set(title.trim(), demo?.getAttribute('href') ?? null);
       });
 
@@ -159,8 +179,7 @@ describe('Work', () => {
     it('renders link-less projects as a non-anchor wrapper', () => {
       const { container } = render(<Work />);
       const cards = Array.from(container.querySelectorAll('.grid > .project'));
-      // A card with a code link is a wrapper holding its own links (below).
-      const linkless = cards.filter((el) => el.tagName !== 'A' && !el.querySelector('a[href]'));
+      const linkless = cards.filter((el) => !el.querySelector('a[href]'));
 
       expect(linkless.length).toBe(PROJECTS_WITHOUT_LINK.length);
       linkless.forEach((el) => {
@@ -168,10 +187,8 @@ describe('Work', () => {
         expect(el).not.toHaveAttribute('href');
         expect(el).not.toHaveAttribute('target');
       });
-      // Every remaining project card is a real anchor with an href.
-      cards
-        .filter((el) => el.tagName === 'A')
-        .forEach((a) => expect(a).toHaveAttribute('href'));
+      // Nothing can sit inside a link, so no card is one itself.
+      expect(cards.filter((el) => el.tagName === 'A')).toEqual([]);
     });
   });
 
